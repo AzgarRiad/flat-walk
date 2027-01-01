@@ -35,10 +35,16 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #tools button{height:44px;min-width:44px;padding:0 12px;display:grid;place-items:center}
 #plan{padding:10px;line-height:0}
 #plan canvas{display:block;cursor:pointer;touch-action:manipulation}
-#note{position:fixed;left:50%;bottom:calc(92px + var(--b));transform:translateX(-50%);padding:10px 16px;max-width:min(88vw,430px);text-align:center;transition:opacity .3s;pointer-events:none}
+#note{position:fixed;left:50%;bottom:calc(92px + var(--b));transform:translateX(-50%);padding:10px 16px;width:max-content;max-width:min(88vw,430px);text-align:center;transition:opacity .3s;pointer-events:none}
 #note.off{opacity:0}
 #stick{position:fixed;left:calc(18px + var(--l));bottom:calc(88px + var(--b));width:104px;height:104px;border-radius:50%;background:#f7f3ea80;border:1.5px solid #2b262140;touch-action:none}
-#stick i{position:absolute;left:31px;top:31px;width:42px;height:42px;border-radius:50%;background:var(--paper);box-shadow:0 1px 5px #2b262159}
+#stick svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);opacity:.75;pointer-events:none}
+#stick b{position:absolute;left:0;bottom:calc(100% + 10px);padding:7px 13px;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+#stick b::after{content:"";position:absolute;left:46px;top:100%;border:6px solid transparent;border-top-color:var(--paper);border-bottom:0}
+#stick:not(.hint) b{opacity:0}
+#stick.hint i{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,45%,100%{transform:none}12%,26%{transform:translateY(-24px)}}
+#stick i{z-index:1;position:absolute;left:31px;top:31px;width:42px;height:42px;border-radius:50%;background:var(--paper);box-shadow:0 1px 5px #2b262159}
 #fade{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .16s}
 #fade.on{opacity:1}
 #load{position:fixed;inset:0;background:var(--paper);display:grid;place-content:center;justify-items:start;padding:24px;transition:opacity .5s}
@@ -48,9 +54,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #bar{width:min(300px,80vw);height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 #bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent)}
 #again{min-height:44px;padding:0 18px;border-radius:9px;background:var(--ink);color:var(--paper)}
-@media (max-width:640px){#stick{bottom:calc(82px + var(--b))}#note{bottom:calc(206px + var(--b))}}
+@media (max-width:640px){#stick{bottom:calc(82px + var(--b))}#note{bottom:calc(246px + var(--b))}}
 @media (max-height:460px){#plan{padding:6px}#note{bottom:calc(80px + var(--b))}#stick{bottom:calc(76px + var(--b))}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -63,7 +69,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
     </div>
     <div id="plan" class="card"><canvas aria-label="Floor plan. Tap a place to go there." role="img"></canvas></div>
   </div>
-  <div id="stick" hidden aria-hidden="true"><i></i></div>
+  <div id="stick" class="hint" hidden aria-hidden="true"><i></i><svg viewBox="0 0 104 104" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M46 15l6-6 6 6M46 89l6 6 6-6M15 46l-6 6 6 6M89 46l6 6-6 6"/></svg><b class="card">Push to walk</b></div>
   <nav id="rooms" aria-label="Rooms"><div class="card"></div></nav>
 </div>
 <div id="note" class="card off" role="status"></div>
